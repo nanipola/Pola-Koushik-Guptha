@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Amrita Campuses Grid</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 180px);
+            gap: 15px;
+            width: 85%;
+            margin: auto;
+        }
+        
+        .campus {
+            border: 2px solid black;
+            overflow: hidden;
+        }
+        
+        .campus img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Bengaluru Campus (Center & Big) */
+        
+        .bengaluru {
+            grid-column: 2 / 4;
+            grid-row: 2 / 4;
+            border: 3px solid green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Amrita Vishwa Vidyapeetham Campuses</h1>
+
+    <div class="grid-container">
+
+        <!-- Top Row -->
+        <div class="campus">
+            <img src="C:\Users\nanip\OneDrive\Desktop\Documents\MATLAB\Pictures\Screenshots\Screenshot 2026-01-12 091826.png" alt="Amritapuri Campus">
+        </div>
+
+        <div class="campus">
+            <img src="C:\Users\nanip\OneDrive\Desktop\Documents\MATLAB\Pictures\Screenshots\Screenshot 2026-01-12 091844.png" alt="Coimbatore Campus">
+        </div>
+
+        <div class="campus">
+            <img src="C:\Users\nanip\OneDrive\Desktop\Documents\MATLAB\Pictures\Screenshots\Screenshot 2026-01-12 091901.png" alt="Chennai Campus">
+        </div>
+
+        <!-- Middle Left -->
+        <div class="campus">
+            <img src="C:\Users\nanip\OneDrive\Desktop\Documents\MATLAB\Pictures\Screenshots\Screenshot 2026-01-12 091912.png" alt="Amaravati Campus">
+        </div>
+
+        <!-- Center Big -->
+        <div class="campus bengaluru">
+            <img src="C:\Users\nanip\OneDrive\Desktop\Documents\MATLAB\Pictures\Screenshots\Screenshot 2026-01-12 091814.png" alt="Bengaluru Campus">
+        </div>
+
+    </div>
+
+</body>
+
+</html>

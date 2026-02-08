@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            padding: 40px;
+        }
+        
+        form {
+            background: #ffffff;
+            padding: 25px;
+            max-width: 650px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        label {
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 14px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+        
+        input:focus,
+        textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+        }
+        
+        textarea {
+            height: 90px;
+            resize: none;
+        }
+        
+        .rules {
+            display: none;
+            background: #f0f4ff;
+            padding: 12px;
+            border-left: 5px solid #667eea;
+            font-size: 14px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            color: #333;
+        }
+        
+        .strength-bar {
+            height: 10px;
+            width: 100%;
+            background: #ddd;
+            border-radius: 6px;
+            margin-bottom: 5px;
+        }
+        
+        .strength {
+            height: 100%;
+            width: 0%;
+            border-radius: 6px;
+            transition: width 0.3s;
+        }
+        
+        .weak {
+            width: 33%;
+            background: #e74c3c;
+        }
+        
+        .medium {
+            width: 66%;
+            background: #f39c12;
+        }
+        
+        .strong {
+            width: 100%;
+            background: #27ae60;
+        }
+        
+        #strengthText {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        button {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+
+<body onload="generateCaptcha()">
+
+    <form onsubmit="return validateForm()">
+
+        <h2>User Registration Form</h2>
+
+        <!-- Name -->
+        <label>First Name</label>
+        <input type="text" id="fname">
+
+        <label>Last Name</label>
+        <input type="text" id="lname">
+
+        <!-- Address -->
+        <label>City</label>
+        <input type="text" id="city">
+
+        <label>State</label>
+        <input type="text" id="state">
+
+        <label>ZIP Code</label>
+        <input type="text" id="zip">
+
+        <!-- Phone -->
+        <label>Phone Number (+91)</label>
+        <input type="text" id="phone" placeholder="+91XXXXXXXXXX">
+
+        <!-- Email -->
+        <label>Email Address</label>
+        <input type="email" id="email">
+
+        <!-- DOB -->
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <!-- Message -->
+        <label>Message</label>
+        <textarea id="message"></textarea>
+
+        <!-- Password -->
+        <label>Password</label>
+
+        <div id="rules" class="rules">
+            <b>Password Rules:</b><br> ✔ At least 1 lowercase letter<br> ✔ At least 1 uppercase letter<br> ✔ At least 1 special character (except dot)<br> ✔ Strong: Minimum 8 characters + 1 digit<br> ✔ Medium: Minimum 6 characters, no digit<br> ✔ Must
+            not be same as First Name + Last Name
+        </div>
+
+        <input type="password" id="password" onfocus="showRules()" onblur="hideRules()" onkeyup="checkStrength()">
+
+        <div class="strength-bar">
+            <div id="strength" class="strength"></div>
+        </div>
+        <span id="strengthText"></span>
+
+        <!-- Confirmation -->
+        <label id="captchaQuestion"></label>
+        <input type="text" id="captchaAnswer">
+
+        <div class="error" id="error"></div>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+    <script>
+        let correctAnswer = 0;
+
+        function generateCaptcha() {
+            const a = Math.floor(Math.random() * 10) + 1;
+            const b = Math.floor(Math.random() * 10) + 1;
+            correctAnswer = a + b;
+            document.getElementById("captchaQuestion").innerText =
+                "Confirmation: What is " + a + " + " + b + " ?";
+        }
+
+        function showRules() {
+            document.getElementById("rules").style.display = "block";
+        }
+
+        function hideRules() {
+            document.getElementById("rules").style.display = "none";
+        }
+
+        function checkStrength() {
+            const pwd = password.value;
+            const username = (fname.value + lname.value).toLowerCase();
+
+            const bar = document.getElementById("strength");
+            const text = document.getElementById("strengthText");
+
+            bar.className = "strength";
+
+            const lower = /[a-z]/.test(pwd);
+            const upper = /[A-Z]/.test(pwd);
+            const digit = /[0-9]/.test(pwd);
+            const special = /[^a-zA-Z0-9.]/.test(pwd);
+
+            if (pwd.length >= 8 && lower && upper && digit && special && !username.includes(pwd.toLowerCase())) {
+                bar.classList.add("strong");
+                text.innerText = "Strong Password";
+            } else if (pwd.length >= 6 && lower && upper && special && !digit) {
+                bar.classList.add("medium");
+                text.innerText = "Medium Password";
+            } else {
+                bar.classList.add("weak");
+                text.innerText = "Weak Password";
+            }
+        }
+
+        function validateForm() {
+            const error = document.getElementById("error");
+            error.innerText = "";
+
+            if (!fname.value || !lname.value) {
+                error.innerText = "First Name and Last Name are required.";
+                return false;
+            }
+
+            if (!city.value || !state.value || !zip.value) {
+                error.innerText = "Complete address is required.";
+                return false;
+            }
+
+            if (!/^\+91\d{10}$/.test(phone.value)) {
+                error.innerText = "Enter valid Indian phone number with +91.";
+                return false;
+            }
+
+            if (new Date(dob.value) > new Date()) {
+                error.innerText = "Birth date cannot be in the future.";
+                return false;
+            }
+
+            if (message.value.trim() === "") {
+                error.innerText = "Message cannot be empty.";
+                return false;
+            }
+
+            if (parseInt(captchaAnswer.value) !== correctAnswer) {
+                error.innerText = "Confirmation answer is incorrect.";
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+
+</body>
+
+</html>

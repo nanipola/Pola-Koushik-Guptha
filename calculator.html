@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        h1,
+        h2 {
+            text-align: center;
+        }
+        
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 320px;
+        }
+        
+        td {
+            border: 1px solid black;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        input {
+            width: 98%;
+            height: 50px;
+            font-size: 22px;
+            text-align: right;
+            padding-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <table>
+        <tr>
+            <td colspan="4">
+                <input type="text" id="result" disabled>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="number" onclick="appendValue('7')">7</td>
+            <td class="number" onclick="appendValue('8')">8</td>
+            <td class="number" onclick="appendValue('9')">9</td>
+            <td class="operator" onclick="appendValue('/')">÷</td>
+        </tr>
+
+        <tr>
+            <td class="number" onclick="appendValue('4')">4</td>
+            <td class="number" onclick="appendValue('5')">5</td>
+            <td class="number" onclick="appendValue('6')">6</td>
+            <td class="operator" onclick="appendValue('*')">×</td>
+        </tr>
+
+        <tr>
+            <td class="number" onclick="appendValue('1')">1</td>
+            <td class="number" onclick="appendValue('2')">2</td>
+            <td class="number" onclick="appendValue('3')">3</td>
+            <td class="operator" onclick="appendValue('-')">−</td>
+        </tr>
+
+        <tr>
+            <td class="clear" onclick="clearResult()">C</td>
+            <td class="number" onclick="appendValue('0')">0</td>
+            <td class="equal" onclick="calculate()">=</td>
+            <td class="operator" onclick="appendValue('+')">+</td>
+        </tr>
+    </table>
+
+
+</body>
+
+</html>

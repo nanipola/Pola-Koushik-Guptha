@@ -1,0 +1,123 @@
+/* GLOBAL STYLES */
+
+body {
+    font-family: Arial, sans-serif;
+    /* Background Image */
+    background-image: url("https://coolbackgrounds.imgix.net/219VUMa1SOxASKqCE2OgT4/be1c810344587bd7f6f203337d23602a/ranger-4df6c1b6.png?w=3840&q=60&auto=format,compress");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+}
+
+
+/* HEADER */
+
+header {
+    text-align: center;
+    /* Center align text */
+    padding: 40px;
+    background-color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* TAGLINE */
+
+.tagline {
+    font-size: 26px;
+    /* Larger font */
+    color: darkorange;
+    /* Different color */
+    font-weight: bold;
+}
+
+
+/* ABOUT SECTION */
+
+#about {
+    background-color: #f0f8ff;
+    padding: 20px;
+    margin: 20px;
+}
+
+
+/* SKILLS SECTION */
+
+#skills {
+    padding: 20px;
+}
+
+#skills ul {
+    list-style-type: square;
+    font-family: "Courier New", monospace;
+}
+
+
+/* PROJECTS SECTION */
+
+#projects {
+    padding: 20px;
+}
+
+
+/* Flexbox layout for projects */
+
+.project-container {
+    display: flex;
+    gap: 15px;
+}
+
+.project {
+    background-color: lightgray;
+    padding: 20px;
+    border: 1px solid black;
+    text-align: center;
+    flex: 1;
+}
+
+
+/* CONTACT SECTION */
+
+#contact {
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+
+/* Flexbox for Contact Us page */
+
+.contact-container {
+    display: flex;
+    gap: 20px;
+}
+
+
+/* Contact Form */
+
+.contact-form {
+    flex: 1;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+
+/* Button */
+
+.contact-form button {
+    padding: 8px 15px;
+}
+
+
+/* Contact Info Styling */
+
+.contact-info {
+    flex: 1;
+    background-color: #e6f2ff;
+    padding: 15px;
+    border-left: 4px solid blue;
+}
